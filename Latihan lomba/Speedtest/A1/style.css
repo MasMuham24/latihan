@@ -1,0 +1,123 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 0.2fr 2fr 0.2fr;
+}
+
+/* Header Styles */
+.header {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 0.5fr;
+  border: 1px solid black;
+}
+
+.header .satu,
+.header .dua,
+.header .tiga {
+  border: 1px solid black;
+}
+
+/* Main Styles */
+.main {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 0.5fr;
+  border: 1px solid black;
+}
+
+.main .satu,
+.main .tiga {
+  border: 1px solid black;
+}
+
+.main .dua {
+  display: flex;
+  align-items: start;
+  border: 1px solid black;
+}
+
+.main .dua .child1,
+.main .dua .child2,
+.main .dua .child3,
+.main .dua .child4,
+.main .dua .child5 {
+  flex-grow: 1;
+  height: 100px;
+  border: 1px solid black;
+}
+
+/* Footer Styles */
+.footer {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.5fr;
+  border: 1px solid black;
+}
+
+.footer .satu,
+.footer .dua,
+.footer .tiga {
+  border: 1px solid black;
+}
+
+/* Mobile-Friendly Styles */
+@media (max-width: 768px) {
+  /* Container - Stack header, main, and footer vertically */
+  .container {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  /* Header - Stack columns vertically */
+  .header {
+    grid-template-columns: 1fr;
+  }
+
+  .header .satu,
+  .header .dua,
+  .header .tiga {
+    border: none; /* Remove border in mobile */
+    padding: 1rem;
+  }
+
+  /* Main - Stack columns vertically */
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .main .satu,
+  .main .tiga {
+    border: none; /* Remove border for mobile view */
+  }
+
+  /* Make main content items stack vertically */
+  .main .dua {
+    flex-direction: column;
+  }
+
+  .main .dua .child1,
+  .main .dua .child2,
+  .main .dua .child3,
+  .main .dua .child4,
+  .main .dua .child5 {
+    flex-grow: 0;
+    height: auto;
+    margin-bottom: 1rem;
+  }
+
+  /* Footer - Stack columns vertically */
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer .satu,
+  .footer .dua,
+  .footer .tiga {
+    border: none; /* Remove border for mobile */
+    padding: 1rem;
+  }
+}
